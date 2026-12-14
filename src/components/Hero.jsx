@@ -104,7 +104,7 @@ const Hero = () => {
           {/* Main Title with Typing Effect */}
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6 leading-tight min-h-[90px] sm:min-h-[130px] md:min-h-[150px] lg:min-h-[180px]">
             Hello, I am <br />
-            <span className="text-red-500 relative inline-block">
+            <span data-no-agent-type className="text-red-500 relative inline-block">
               {currentText}
               <span className="absolute -right-1 bottom-1 w-1 h-[75%] bg-red-500 animate-[ping_1s_infinite]" />
             </span>
