@@ -57,6 +57,10 @@ const Fotter = () => {
           </ul>
         </div>
       </div>
+
+      <p className="mt-5 text-center text-[11px] text-gray-500 font-light tracking-wide">
+        Created by <span className="font-semibold text-red-500">DevNado</span>
+      </p>
     </footer>
   );
 };
