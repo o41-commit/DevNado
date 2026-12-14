@@ -62,7 +62,7 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-140px)] flex items-center justify-center px-4 sm:px-6 md:px-16 py-8 md:py-16 overflow-hidden">
+    <section id="home" className="scroll-mt-24 relative w-full min-h-[calc(100vh-140px)] flex items-center justify-center px-4 sm:px-6 md:px-16 py-8 md:py-16 overflow-hidden">
       {/* Background Decorative Mesh Gradients (Set explicitly to z-0) */}
       <div className="absolute z-0 top-1/2 left-1/4 -translate-y-1/2 w-[250px] sm:w-[350px] h-[250px] sm:h-[350px] bg-red-600/10 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none" />
       <div className="absolute z-0 top-1/3 right-1/4 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] bg-slate-800/20 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none" />
