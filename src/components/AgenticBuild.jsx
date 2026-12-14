@@ -41,6 +41,7 @@ export default function AgenticBuild() {
     let nextAgent = 0;
     let frame = 0;
     let observer;
+    const finishTimers = new Set();
 
     const positionCursors = () => {
       const visible = [];
@@ -83,7 +84,8 @@ export default function AgenticBuild() {
       cursorMap.set(agentIndex, target);
       schedulePosition();
 
-      const finish = () => {
+      const finish = (event) => {
+        if (event && event.target !== target) return;
         target.classList.remove("agentic-is-building");
         target.classList.add("agentic-is-built");
         cursorMap.delete(agentIndex);
@@ -91,7 +93,11 @@ export default function AgenticBuild() {
       };
 
       target.addEventListener("animationend", finish, { once: true });
-      window.setTimeout(finish, 1500);
+      const timer = window.setTimeout(() => {
+        finish();
+        finishTimers.delete(timer);
+      }, 1500);
+      finishTimers.add(timer);
     };
 
     observer = new IntersectionObserver(
@@ -125,6 +131,8 @@ export default function AgenticBuild() {
 
     return () => {
       cancelAnimationFrame(frame);
+      finishTimers.forEach((timer) => window.clearTimeout(timer));
+      finishTimers.clear();
       observer?.disconnect();
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
