@@ -9,8 +9,8 @@ const AGENTS = [
 ];
 
 const TARGET_SELECTOR = [
-  "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, blockquote, figcaption, img, svg, video, canvas)",
-  "footer :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, blockquote, figcaption, img, svg)",
+  "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg)",
+  "footer :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg)",
   "main .grid > div",
   "footer .grid > div",
   "main [data-agent-build]",
@@ -131,6 +131,7 @@ export default function AgenticBuild() {
       el.classList.add("agentic-target", "agentic-pending");
 
       if (isDropFromTopTarget(el)) el.classList.add("agentic-drop-target");
+      if (el.tagName.toLowerCase() === "svg") el.classList.add("agentic-svg-target");
       if (isImageTarget(el)) {
         el.classList.add("agentic-img-target");
         hideHeroImageRings(el);
@@ -526,6 +527,7 @@ export default function AgenticBuild() {
           "agentic-target",
           "agentic-pending",
           "agentic-drop-target",
+          "agentic-svg-target",
           "agentic-img-target",
           "agentic-card-target",
           "agentic-card-scaffolding",
