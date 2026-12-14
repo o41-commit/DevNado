@@ -12,6 +12,9 @@ const TARGET_SELECTOR = [
   "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg, input, textarea, select)",
   "footer :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg)",
   "main .grid > div",
+  "main .space-y-24 > div",
+  "main .space-y-12 > div",
+  "main form",
   "footer .grid > div",
   "main [data-agent-build]",
   "footer [data-agent-build]",
@@ -29,7 +32,7 @@ function isImageTarget(el) {
 }
 
 function isCardTarget(el) {
-  return el.matches(".grid > div, [data-agent-build='card']");
+  return el.matches(".grid > div, .space-y-24 > div, .space-y-12 > div, form, [data-agent-build='card']");
 }
 
 function isIndependentControl(el) {
@@ -135,7 +138,6 @@ export default function AgenticBuild() {
       el.classList.add("agentic-target", "agentic-pending");
 
       if (isDropFromTopTarget(el)) el.classList.add("agentic-drop-target");
-      if (el.tagName.toLowerCase() === "svg") el.classList.add("agentic-svg-target");
       if (isImageTarget(el)) {
         el.classList.add("agentic-img-target");
         hideHeroImageRings(el);
