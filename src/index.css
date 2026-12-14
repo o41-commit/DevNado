@@ -185,6 +185,22 @@ section[id] {
   }
 }
 
+/* Nested icons are held back until their owning component is assembled. */
+.agentic-icon-pending {
+  opacity: 0 !important;
+  transform: scale(0.72) rotate(-8deg);
+}
+
+.agentic-icon-ready {
+  animation: agentic-nested-icon-arrive 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes agentic-nested-icon-arrive {
+  0% { opacity: 0; transform: scale(0.72) rotate(-8deg); }
+  72% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
 /* Live typing caret */
 .agentic-caret {
   display: inline-block;
