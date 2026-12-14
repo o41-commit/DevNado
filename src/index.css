@@ -87,3 +87,129 @@ html {
 section[id] {
   scroll-margin-top: 80px; /* Adjust this value based on your Navbar's height */
 }
+
+/* --- Scroll-driven agentic build experience --- */
+.agentic-build {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.agentic-build__hud {
+  position: fixed;
+  top: 6.25rem;
+  right: clamp(0.75rem, 2.5vw, 2rem);
+  width: min(13.5rem, calc(100vw - 1.5rem));
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 0.9rem;
+  background: rgba(2, 6, 23, .72);
+  box-shadow: 0 12px 40px rgba(0,0,0,.22);
+  backdrop-filter: blur(14px);
+  color: rgba(255,255,255,.72);
+  font: 600 9px/1.4 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: .13em;
+}
+
+.agentic-build__hud-top,
+.agentic-build__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.agentic-build__pulse,
+.agent-cursor__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #fb5555;
+  box-shadow: 0 0 10px rgba(251,85,85,.8);
+}
+
+.agentic-build__count { color: rgba(255,255,255,.4); }
+.agentic-build__stage {
+  margin: .65rem 0 .55rem;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .01em;
+}
+.agentic-build__track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255,255,255,.1);
+}
+.agentic-build__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ef4444, #fb7185);
+  transition: width .18s ease-out;
+}
+.agentic-build__meta {
+  margin-top: .45rem;
+  color: rgba(255,255,255,.38);
+  font-size: 8px;
+}
+
+.agent-cursor {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  will-change: left, top;
+  transition: left .22s linear, top .3s ease-out;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.45));
+}
+.agent-cursor svg {
+  width: 19px;
+  height: 23px;
+  flex: none;
+}
+.agent-cursor__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0 0 -1px;
+  padding: 4px 7px;
+  border: 1px solid color-mix(in srgb, var(--agent-color) 35%, transparent);
+  border-radius: 5px;
+  background: rgba(2,6,23,.88);
+  color: var(--agent-color);
+  font: 700 8px/1 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.agent-cursor__dot {
+  width: 5px;
+  height: 5px;
+  flex-basis: 5px;
+  background: var(--agent-color);
+  box-shadow: 0 0 8px var(--agent-color);
+}
+
+@media (max-width: 640px) {
+  .agentic-build__hud {
+    top: auto;
+    right: .75rem;
+    bottom: .75rem;
+    width: 10.5rem;
+    padding: .65rem .75rem;
+  }
+  .agentic-build__stage { margin: .4rem 0; font-size: 10px; }
+  .agent-cursor svg { width: 15px; height: 19px; }
+  .agent-cursor__label { margin-top: 11px; padding: 3px 5px; font-size: 7px; }
+  .agent-cursor:nth-of-type(4),
+  .agent-cursor:nth-of-type(6) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agentic-build__track span,
+  .agent-cursor { transition: none; }
+}
