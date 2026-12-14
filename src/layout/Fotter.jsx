@@ -27,8 +27,8 @@ const Fotter = () => {
       <div className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Left Side: Brand Name & Copyright */}
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-          <span className="text-base font-extrabold tracking-wider text-white">
-            Dev<span className="text-red-500">Nado</span>
+          <span className="text-base font-extrabold tracking-wider">
+            <span className="text-red-500">Dev</span><span className="text-white">Nado</span>
           </span>
           <span className="hidden sm:inline-block w-[1px] h-4 bg-white/15" />
           <p className="text-xs text-gray-500 font-light">
@@ -59,7 +59,7 @@ const Fotter = () => {
       </div>
 
       <p className="mt-5 text-center text-[11px] text-gray-500 font-light tracking-wide">
-        Created by <span className="font-semibold text-red-500">DevNado</span>
+        Created by <span className="font-semibold"><span className="text-red-500">Dev</span><span className="text-white">Nado</span></span>
       </p>
     </footer>
   );
