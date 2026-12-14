@@ -9,7 +9,7 @@ const AGENTS = [
 ];
 
 const TARGET_SELECTOR = [
-  "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg)",
+  "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg, input, textarea, select)",
   "footer :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, span, time, code, mark, b, u, blockquote, figcaption, img, svg)",
   "main .grid > div",
   "footer .grid > div",
@@ -29,7 +29,11 @@ function isImageTarget(el) {
 }
 
 function isCardTarget(el) {
-  return el.matches(".grid > div");
+  return el.matches(".grid > div, [data-agent-build='card']");
+}
+
+function isIndependentControl(el) {
+  return /^(input|textarea|select|img)$/i.test(el.tagName);
 }
 
 function collectTypeableTextNodes(root) {
@@ -106,15 +110,15 @@ export default function AgenticBuild() {
     };
 
     // Hide inner icons inside cards until the card finishes framing
-    const hideCardIcons = (cardEl) => {
-      const icons = Array.from(cardEl.querySelectorAll("svg"));
+    const hideNestedIcons = (target) => {
+      const icons = Array.from(target.querySelectorAll("svg"));
       icons.forEach((svg) => svg.classList.add("agentic-icon-pending"));
-      cardEl._agenticIcons = icons;
+      target._agenticIcons = icons;
     };
 
-    const revealCardIcons = (cardEl) => {
-      if (!cardEl._agenticIcons) return;
-      cardEl._agenticIcons.forEach((svg) => {
+    const revealNestedIcons = (target) => {
+      if (!target._agenticIcons) return;
+      target._agenticIcons.forEach((svg) => {
         svg.classList.remove("agentic-icon-pending");
         svg.classList.add("agentic-icon-ready");
       });
@@ -125,7 +129,7 @@ export default function AgenticBuild() {
 
       // Skip child elements inside an already-registered card or heading, EXCEPT images
       const ancestorTarget = el.parentElement?.closest(".agentic-target");
-      if (ancestorTarget && !isImageTarget(el)) return;
+      if (ancestorTarget && !isIndependentControl(el)) return;
 
       registeredTargets.add(el);
       el.classList.add("agentic-target", "agentic-pending");
@@ -136,10 +140,9 @@ export default function AgenticBuild() {
         el.classList.add("agentic-img-target");
         hideHeroImageRings(el);
       }
-      if (isCardTarget(el)) {
-        el.classList.add("agentic-card-target");
-        hideCardIcons(el);
-      }
+      if (el.tagName.toLowerCase() === "svg") el.classList.add("agentic-svg-target");
+      hideNestedIcons(el);
+      if (isCardTarget(el)) el.classList.add("agentic-card-target");
 
       const textNodes = collectTypeableTextNodes(el);
       if (textNodes.length > 0) {
@@ -175,7 +178,12 @@ export default function AgenticBuild() {
         if (m.type === "characterData") {
           const textNode = m.target;
           const owner = textNode.parentElement?.closest(".agentic-target");
-          if (owner && owner.classList.contains("agentic-pending") && textNode.nodeValue !== "") {
+          if (
+            owner &&
+            owner.classList.contains("agentic-pending") &&
+            !textNode.parentElement?.closest("[data-no-agent-type]") &&
+            textNode.nodeValue !== ""
+          ) {
             textNode.nodeValue = "";
           }
         }
@@ -234,7 +242,7 @@ export default function AgenticBuild() {
         return {
           agentId: agent.id,
           agent,
-          mode: "READY",
+          mode: "STANDBY",
           x: standby.x,
           y: standby.y,
           idle: true,
@@ -333,8 +341,7 @@ export default function AgenticBuild() {
         y: rect.top + 12,
       });
       scheduleSync();
-      await sleep(130);
-      revealCardIcons(target);
+      await sleep(220);
       target.classList.remove("agentic-card-scaffolding");
     };
 
@@ -469,6 +476,7 @@ export default function AgenticBuild() {
             await typeElementCollaborative(target, agent);
           }
 
+          revealNestedIcons(target);
           target.classList.remove("agentic-active-build");
           target.classList.add("agentic-done");
           activeElements.delete(target);
@@ -551,9 +559,7 @@ export default function AgenticBuild() {
 
   return (
     <div className="agentic-build" aria-hidden="true">
-      {cursors.map((cursor) => {
-        if (cursor.idle) return null;
-        return (
+      {cursors.map((cursor) => (
         <div
           key={cursor.agentId}
           className={`agent-cursor ${cursor.idle ? "agent-cursor--idle" : ""}`}
@@ -579,8 +585,7 @@ export default function AgenticBuild() {
             </span>
           </div>
         </div>
-        );
-      })}
+      ))}
     </div>
   );
 }
