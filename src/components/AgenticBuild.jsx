@@ -9,16 +9,14 @@ const AGENTS = [
 ];
 
 const TARGET_SELECTOR = [
-  "section h1",
-  "section h2",
-  "section h3",
-  "section p",
-  "section a",
-  "section button",
-  "section li",
-  "section .grid > div",
-  "section img",
-  "section [class*='rounded-full'][class*='inline-flex']",
+  "main :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, blockquote, figcaption, img, svg, video, canvas)",
+  "footer :is(h1, h2, h3, h4, p, a, button, li, label, small, strong, em, blockquote, figcaption, img, svg)",
+  "main .grid > div",
+  "footer .grid > div",
+  "main [data-agent-build]",
+  "footer [data-agent-build]",
+  "main [class*='rounded-full'][class*='inline-flex']",
+  "footer [class*='rounded-full'][class*='inline-flex']",
 ].join(",");
 
 function isDropFromTopTarget(el) {
@@ -75,7 +73,7 @@ export default function AgenticBuild() {
       return () => motionQuery.removeEventListener?.("change", updateMotionPreference);
     }
 
-    const rootContainer = document.querySelector("main") || document.body;
+    const rootContainer = document.querySelector("#root") || document.body;
     rootContainer.classList.add("agentic-stage-active");
 
     let cancelled = false;
@@ -159,7 +157,7 @@ export default function AgenticBuild() {
     };
 
     const scanAndRegisterAll = () => {
-      const found = Array.from(document.querySelectorAll(TARGET_SELECTOR));
+      const found = Array.from(rootContainer.querySelectorAll(TARGET_SELECTOR));
       found.forEach(registerTarget);
     };
 
@@ -551,7 +549,9 @@ export default function AgenticBuild() {
 
   return (
     <div className="agentic-build" aria-hidden="true">
-      {cursors.map((cursor) => (
+      {cursors.map((cursor) => {
+        if (cursor.idle) return null;
+        return (
         <div
           key={cursor.agentId}
           className={`agent-cursor ${cursor.idle ? "agent-cursor--idle" : ""}`}
@@ -577,7 +577,8 @@ export default function AgenticBuild() {
             </span>
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
