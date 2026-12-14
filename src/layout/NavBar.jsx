@@ -22,10 +22,15 @@ const NavBar = () => {
         {/* Content Wrapper */}
         <div className="animate-nav-content flex items-center justify-between w-full px-6 py-4">
           
-          {/* Logo Section */}
-          <div className="text-xl font-extrabold tracking-[0.2em] text-white">
-            <span className="text-red-500">V</span>ICTOR
-          </div>
+          {/* Home link: returns visitors to the hero section */}
+          <a
+            href="#home"
+            onClick={() => setIsOpen(false)}
+            aria-label="Go to home section"
+            className="text-xl font-extrabold tracking-[0.2em] text-white hover:text-red-400 transition-colors duration-300"
+          >
+            HOME
+          </a>
 
           {/* Desktop Menu Links */}
           <div className="hidden md:flex items-center">
