@@ -3,58 +3,74 @@ import Project1 from "../images/Project 1.jpeg";
 import Project2 from "../images/Project 2.jpeg";
 import Project4 from "../images/Project 4.jpeg";
 import Project5 from "../images/Project 5.jpeg";
+import Project6 from "../images/portico.png";
+import Project7 from "../images/IslandMart.jpg";
 
 const Project = () => {
-  const projects = [
-    {
-      id: "01",
-      name: "Mobile Savings Plan",
-      image: Project1,
-      link: "https://mobileplansasset.com/",
-      tags: ["React", "Node.js", "Express", "Tailwind CSS"],
-      desc: "A premium, high-security fintech platform designed to democratize investing and micro-savings. Built with highly reactive charts, secure transaction simulation, and modular dashboards to make personal wealth growth seamless and intuitive.",
-    },
-    {
-      id: "02",
-      name: "ExamNest",
-      image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85",
-      link: "https://exam-nest.vercel.app/",
-      tags: ["React", "Node.js", "Express", "MongoDB"],
-      desc: "A modern CBT examination and exam-preparation platform built to help students practice, track performance, and prepare for competitive examinations with a structured and intuitive learning experience.",
-    },
-    {
-      id: "03",
-      name: "NielJoe",
-      image: "https://images.unsplash.com/photo-1774653273863-a689ee748eee?auto=format&fit=crop&fm=jpg&q=85&w=1600",
-      link: "https://nieljoe.com/",
-      tags: ["React", "Node.js", "MongoDB", "Cloudinary"],
-      desc: "A premium online store for NielJoe products, combining luxury wristwatches with carefully curated fashion and lifestyle accessories in a refined e-commerce experience.",
-    },
-    {
-      id: "04",
-      name: "SwiftLogix",
-      image: Project4,
-      link: "https://swiftlogix-plc.vercel.app/",
-      tags: ["React", "Vite", "Tailwind CSS", "AOS"],
-      desc: "A modern, high-performance logistics landing architecture. Built to display complex supply chain pipelines with high visual clarity, custom delivery trackers, interactive contact funnels, and optimized static rendering.",
-    },
-    {
-      id: "05",
-      name: "Rivo e-Commerce",
-      image: Project2,
-      link: "https://rivocommerce.netlify.app/",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Redux"],
-      desc: "A boutique, high-end fashion e-commerce storefront. Features lightning-fast product filtering, reactive cart states, persistent user sessions, and sleek transitions tailored for a premium luxury retail experience.",
-    },
-    {
-      id: "06",
-      name: "IRONGYM",
-      image: Project5,
-      link: "https://irongym-rose.vercel.app/",
-      tags: ["React", "CSS3", "Tailwind CSS", "Framer Motion"],
-      desc: "An elite, energetic physical fitness landing portal. Features interactive class scheduling widgets, membership booking engines, premium trainer profiles, and smooth parallax effects designed to maximize user conversion.",
-    },
-  ]; return (
+
+
+const projects = [
+  {
+    id: "01",
+    name: "IslandMart",
+    image: Project7,
+    link: "https://island-mart.vercel.app/",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Cloudinary"],
+    desc: "A full-featured multi-vendor e-commerce marketplace designed to connect customers with sellers through a seamless online shopping experience. Incorporates product discovery, shopping cart management, secure authentication, order processing, customer reviews, loyalty rewards, and an administrative dashboard for managing marketplace operations.",
+  },
+  {
+    id: "02",
+    name: "ExamNest",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85",
+    link: "https://exam-nest.vercel.app/",
+    tags: ["React", "Node.js", "Express", "MongoDB"],
+    desc: "A comprehensive computer-based testing (CBT) and examination preparation platform designed to help students prepare for competitive examinations. Features an extensive question bank, structured examination categories, interactive practice sessions, performance tracking, and a scalable backend architecture for managing users, questions, and examination activities.",
+  },
+  {
+    id: "03",
+    name: "Portico",
+    image: Project6,
+    link: "https://portico-eight-jade.vercel.app/",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    desc: "A modern multi-vendor marketplace that bridges the gap between online shopping and professional service discovery. Enables users to purchase physical products, discover skilled professionals, explore service listings, and connect with providers through an integrated marketplace experience. Features dedicated seller and professional dashboards, location-based discovery, KYC verification workflows, order management, customer protection mechanisms, and a comprehensive administrative management system.",
+  },
+  {
+    id: "04",
+    name: "NielJoe",
+    image: "https://images.unsplash.com/photo-1774653273863-a689ee748eee?auto=format&fit=crop&fm=jpg&q=85&w=1600",
+    link: "https://nieljoe.com/",
+    tags: ["React", "Node.js", "MongoDB", "Cloudinary"],
+    desc: "A premium e-commerce platform specializing in luxury wristwatches and lifestyle accessories. Designed to deliver an elegant shopping experience through refined product presentation, intuitive navigation, responsive layouts, and streamlined purchasing functionality.",
+  },
+  {
+    id: "05",
+    name: "Mobile Savings Plan",
+    image: Project1,
+    link: "https://mobileplansasset.com/",
+    tags: ["React", "Node.js", "Express", "Tailwind CSS"],
+    desc: "A fintech platform designed to simplify digital savings and financial planning through an intuitive user experience. Features a structured savings interface, interactive financial dashboards, and a responsive architecture built to support seamless user interactions and efficient financial management.",
+  },
+  {
+    id: "06",
+    name: "SwiftLogix",
+    image: Project4,
+    link: "https://swiftlogix-plc.vercel.app/",
+    tags: ["React", "Vite", "Tailwind CSS", "AOS"],
+    desc: "A modern logistics and transportation website designed to showcase supply chain services and streamline customer engagement. Features structured service presentations, responsive layouts, interactive sections, and conversion-focused interfaces that communicate logistics solutions with clarity and professionalism.",
+  },
+  {
+    id: "07",
+    name: "IRONGYM",
+    image: Project5,
+    link: "https://irongym-rose.vercel.app/",
+    tags: ["React", "CSS3", "Tailwind CSS", "Framer Motion"],
+    desc: "A modern fitness and gym website designed to promote fitness services and improve member engagement. Features interactive class presentations, trainer profiles, membership information, responsive layouts, and engaging animations that create an immersive digital experience.",
+  },
+];
+
+
+  
+  return (
     <section
       id="projects"
       className="relative w-full py-20 px-4 sm:px-6 md:px-16 overflow-hidden"
